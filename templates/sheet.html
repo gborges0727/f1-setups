@@ -276,7 +276,7 @@ function render() {
       + "So the column can mix values that no single driver runs together, and a value can fall between two clicks. It is the same in the Race and Time Trial views.");
     if (c.key === "stable") h += note(tested ? `The Stable column is the setup the site author drove at ${esc(t.name)} in a career race weekend. It replaces the recipe at this track.`
       : "The Stable column is a recipe built from the F1Laps Meta column. The notes under the table list its rules.");
-    if (c.key === "segrob") h += note(`The Segrob column is the site author's setup for ${esc(t.name)}, tuned from their own race recordings. It is not yet tested as a whole.`);
+    if (c.key === "segrob") h += note(`The Segrob column is the site author's setup for ${esc(t.name)}, tuned from their own race recordings.`);
     if (c.key === "friend") h += note(`The Friend column is a setup for the author's career mode partner at ${esc(t.name)}, tuned from race recordings. It is not yet tested as a whole.`);
   }
   if (byKey.fast && !byKey.alt) h += note("No setup that two or more drivers run differs enough from both the Popular and Fast columns, so this sheet has no Alt column.");

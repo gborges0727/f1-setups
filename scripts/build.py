@@ -43,7 +43,9 @@ GAMES = {
               "lede_cols": "The Fast, Popular, Alt, F1Laps Meta and Stable columns show the "
                            "quickest setup, the one most drivers run, a shared setup that differs "
                            "a lot from both, F1Laps' own meta setup, and a recipe built from the "
-                           "meta setup."},
+                           "meta setup. The Segrob column shows setups tuned to the site author's "
+                           "own driving, and the Friend column shows setups tuned to the driving of "
+                           "the author's career mode partner."},
 }
 
 MODES = {
@@ -147,6 +149,19 @@ def columns(game, sheet=False):
             "softer spring and anti-roll bar, the higher ride height, the higher brake pressure and "
             "the more forward bias. The author has raced earlier versions of the column at 10 "
             "tracks since 26 October 2026.",
+            "The Segrob column is tuned to the site author's own driving. At the 11 tracks the "
+            "author has driven in the 2026 cars, each setup starts from the one last driven there. "
+            "At the other 14 it starts from the F1Laps Meta values, and the author's races in the "
+            "2025 cars set the changes. At the 10 tracks driven in both cars, the rear wheels spun "
+            "up most at the same tracks.",
+            "Its on-throttle differential is 80% or more at most tracks, and 50% to 65% at Monaco, "
+            "Baku and Singapore, where the author's rear wheels spin up most. Its off-throttle "
+            "differential is 35% to 50%. The author has driven the 2026 cars on 75% to 90%, so "
+            "the higher values are not yet tested.",
+            "The Friend column is for the friend who races with the author in career mode. The "
+            "friend has no recorded laps in the 2026 cars. Each setup starts from the F1Laps Meta "
+            "values, and the friend's races in the 2025 cars set the differential, brake bias and "
+            "rear wing changes. Nobody has driven these setups yet.",
         ]
     elif sheet and GAMES[game]["stable"]:
         out += [
@@ -178,8 +193,8 @@ def columns(game, sheet=False):
             "off-throttle differential is below 50% at most tracks, because the author rarely "
             "slides under braking. Its rear anti-roll bar is stiffer than the one last raced at "
             "13 tracks, because a softer bar did not cut the author's slides. Its rear wing is "
-            "lower where the author slides least. No setup in the column has been driven yet "
-            "exactly as shown.",
+            "lower where the author slides least. Most setups in the column have not been "
+            "driven yet exactly as shown.",
             "The Friend column is for the friend who races with the author in career mode. The "
             "game hides the friend's setups, so each one starts from the F1Laps Meta values. At "
             "Imola it uses the wings, differential and suspension the friend raced there in "
