@@ -94,11 +94,12 @@ button.chip { font-family: inherit; line-height: inherit; background: none; bord
 /* Fixed column widths so every group's table lines up with the others. */
 table.sheet { table-layout: fixed; }
 /* The name column holds the setting and its chip. The value columns share the rest equally.
-   cols-N counts the value columns: 1 on a wet sheet and 3 to 5 on a dry one. */
+   cols-N counts the value columns: 1 on a wet sheet and 3 to 6 on a dry one. */
 table.sheet th.c-name { width: 52%; }
 table.sheet.cols-3 th.c-name { width: 40%; }
 table.sheet.cols-4 th.c-name { width: 32%; }
 table.sheet.cols-5 th.c-name { width: 27%; }
+table.sheet.cols-6 th.c-name { width: 25%; }
 td.name .chip { margin-left: 6px; vertical-align: 1px; }
 td.val.moved { color: var(--accent); font-weight: 600; }
 .movedkey { color: var(--accent); }
@@ -125,6 +126,13 @@ td.val.moved { color: var(--accent); font-weight: 600; }
   table.sheet.cols-5 td.num { font-size: 0.7rem; }
   table.sheet.cols-5 td.name { font-size: 0.78rem; overflow-wrap: anywhere; hyphens: auto; }
   table.sheet.cols-5 thead th { font-size: 0.58rem; letter-spacing: 0; overflow-wrap: anywhere; }
+  /* Six value columns need 350 px, so a narrower screen scrolls the table sideways. */
+  table.sheet.cols-6 { min-width: 350px; }
+  table.sheet.cols-6 th.c-name { width: 20%; }
+  table.sheet.cols-6 th, table.sheet.cols-6 td { padding: 8px 2px; }
+  table.sheet.cols-6 td.num { font-size: 0.68rem; }
+  table.sheet.cols-6 td.name { font-size: 0.74rem; overflow-wrap: anywhere; hyphens: auto; }
+  table.sheet.cols-6 thead th { font-size: 0.54rem; letter-spacing: 0; overflow-wrap: anywhere; }
   td.name .chip { margin-left: 0; margin-top: 3px; }
   td.name .lbl { display: block; }
 }
@@ -214,6 +222,9 @@ function render() {
   const tested = CONFIG.tested && CONFIG.tested[t.id];
   if (CONFIG.stable && metaCol && Object.keys(metaCol.values).length)
     cols.push({ key: "stable", name: "Stable", values: stable(metaCol.values, CONFIG.stable, tested, t.fastest && t.fastest.dry && t.fastest.dry.race), info: null });
+  // CONFIG.segrob holds the Segrob column's setups by track id. Only dry sheets show the column.
+  const own = CONFIG.segrob && CONFIG.segrob[t.id];
+  if (own && state.cond === "dry") cols.push({ key: "segrob", name: "Segrob", values: own, info: null });
   const byKey = Object.fromEntries(cols.map(c => [c.key, c]));
 
   seg(document.getElementById("weather"), [["dry", "Dry"], ["wet", "Wet"]], state.cond, v => { state.cond = v; render(); }, v => !t[v]);
@@ -253,13 +264,14 @@ function render() {
       + "So the column can mix values that no single driver runs together, and a value can fall between two clicks. It is the same in the Race and Time Trial views.");
     if (c.key === "stable") h += note(tested ? `The Stable column is the setup the site author drove at ${esc(t.name)} in a career race weekend. It replaces the recipe at this track.`
       : "The Stable column is a recipe built from the F1Laps Meta column. The notes under the table list its rules.");
+    if (c.key === "segrob") h += note(`The Segrob column is the site author's setup for ${esc(t.name)}, tuned from their own race recordings. It is not yet tested as a whole.`);
   }
   if (byKey.fast && !byKey.alt) h += note("No setup that two or more drivers run differs enough from both the Popular and Fast columns, so this sheet has no Alt column.");
   // Two columns can hold the same setup. Say so instead of hiding one. The F1Laps Meta column
   // takes each setting's median on its own, and the Stable column is built from it or is a tested
-  // setup, so both are left out.
+  // setup. The Segrob column is the author's own setup. All three are left out.
   const same = {};
-  for (const c of cols.filter(c => c.key !== "meta" && c.key !== "stable")) (same[JSON.stringify(Object.keys(meta).map(k => c.values[k]))] ||= []).push(c.name);
+  for (const c of cols.filter(c => !["meta", "stable", "segrob"].includes(c.key))) (same[JSON.stringify(Object.keys(meta).map(k => c.values[k]))] ||= []).push(c.name);
   for (const group of Object.values(same)) if (group.length > 1) h += note(`The ${names(group)} columns are the same setup here.`);
   if (!t.wet) h += `<p class="warn">F1Laps doesn't have enough wet setups at this track, so only the dry setup is available.</p>`;
   h += `</div>`;

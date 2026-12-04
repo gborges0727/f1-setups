@@ -26,6 +26,7 @@ VERSION = os.environ.get("SITE_VERSION", "dev")
 # "stable" turns on the Stable column, the site author's recipe built from the F1Laps Meta values.
 # Each game has its own rules, in stable() in templates/common.js. data/stable-{game}.json, where it
 # exists, lists setups the author tested in the game by track id, and those replace the recipe.
+# data/segrob-{game}.json, where it exists, holds the Segrob column's setups by track id.
 GAMES = {
     "f1-25": {"short": "F1 25", "cars": "2025 cars", "lede_cars": "the 2025 cars",
               "extra": " The three reverse layouts are included.", "stable": True,
@@ -33,7 +34,8 @@ GAMES = {
                            "quickest setup, the one most drivers run, a shared setup that differs "
                            "a lot from both, F1Laps' own meta setup, and a recipe built from the "
                            "meta setup. At Bahrain and Japan the Stable column shows a setup the "
-                           "site author tested instead."},
+                           "site author tested instead. The Segrob column shows setups tuned to "
+                           "the site author's own driving."},
     "f1-26": {"short": "F1 26", "cars": "2026 cars", "lede_cars": "the 2026 Season Pack cars",
               "extra": "", "stable": True,
               "lede_cols": "The Fast, Popular, Alt, F1Laps Meta and Stable columns show the "
@@ -165,6 +167,17 @@ def columns(game, sheet=False):
             "2026.",
             "At Bahrain and Japan, the Stable column shows the setup the author drove there "
             "instead, in a career race weekend on 29 and 30 October 2026.",
+            "The Segrob column is tuned to the site author's own driving, from races recorded "
+            "between October and December 2026. Each setup starts from one the author raced at "
+            "the track. The author drives without traction control or ABS. It is the same in the "
+            "Race and Time Trial views, and the three reverse layouts have none.",
+            "Its on-throttle differential is 90% or 100% at most tracks. It is lower where the "
+            "author's rear wheels spin up or the car slides most, down to 50% at Monaco. Its "
+            "off-throttle differential is below 50% at most tracks, because the author rarely "
+            "slides under braking. Its rear anti-roll bar is stiffer than the one last raced at "
+            "13 tracks, because a softer bar did not cut the author's slides. Its rear wing is "
+            "lower where the author slides least. No setup in the column has been driven yet "
+            "exactly as shown.",
         ]
     return out
 
@@ -226,6 +239,8 @@ def build():
         fetched = datetime.date.fromisoformat(data["fetched"])
         tested = ROOT / "data" / f"stable-{game}.json"
         tested = json.loads(tested.read_text()) if tested.exists() else {}
+        segrob = ROOT / "data" / f"segrob-{game}.json"
+        segrob = json.loads(segrob.read_text()) if segrob.exists() else {}
         for mode, m in MODES.items():
             fill = dict(g, game=game)
             config = {
@@ -233,6 +248,7 @@ def build():
                 "cars": g["cars"],
                 "stable": game if g["stable"] else False,
                 "tested": tested,
+                "segrob": segrob,
                 "fetched": f"{fetched.day} {fetched:%B %Y}",
                 "notes": notes(data["tracks"], game) + version_html(),
             }
