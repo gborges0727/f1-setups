@@ -14,6 +14,7 @@ For a dry track, `fetch.py` groups the setups in a pool that share the same wing
 4. F1Laps Meta, F1Laps' own meta setup, the track's `dry` block in `data/<game>.json`
 5. Stable, the site author's own recipe built from the F1Laps Meta values (`stable()` in `templates/common.js`), with one set of rules for each game
 6. Segrob, on the F1 25 sheet only, setups tuned to the site author's own driving (`data/segrob-f1-25.json`)
+7. Friend, on the F1 25 sheet only, setups tuned to the driving of the author's career mode partner (`data/friend-f1-25.json`)
 
 A group can be the Alt column when two or more drivers run it and it has at least two big differences from Popular and at least two from Fast. A big difference is 5 or more clicks on a wing, a suspension or an anti-roll bar, or 20 points or more on a differential. Each setting counts on its own (`BIG` in `fetch.py`). When no group passes, the sheet has no Alt column and a note says so. The Alt column's note lists its big differences from Popular.
 
@@ -29,7 +30,9 @@ The page works the column out each time it loads, so it follows the meta values 
 
 The Segrob column starts from a setup the author raced at each track. The author's recorded races then set its differential, rear wing, rear anti-roll bar and brake changes. The values are fixed, so a data refresh doesn't change them. The three reverse layouts have no Segrob column. Nobody has driven these setups yet exactly as shown.
 
-Values in the Popular, Alt, F1Laps Meta, Stable and Segrob columns show in blue where they differ from the Fast column. When the Fast and Popular columns hold the same setup, a note under the track name says so.
+The Friend column starts from the F1Laps Meta values, because the game hides the friend's setups. At Imola it uses the wings, differential and suspension the friend raced there. The friend's recorded races set the differential, brake bias and rear wing changes. It follows the same rules as the Segrob column otherwise.
+
+Values in the Popular, Alt, F1Laps Meta, Stable, Segrob and Friend columns show in blue where they differ from the Fast column. When the Fast and Popular columns hold the same setup, a note under the track name says so.
 
 For a wet track, each setting uses the value the most of the fastest wet setups run. Wet laps are set in changing rain, so their lap times can't rank setups. When F1Laps' meta value is one of the values the setups run, and its share is within 10 percentage points of the most common value's share, the meta value wins. So if 55% run 55% brake bias and 45% run 53%, and F1Laps says 53%, the sheet says 53%.
 
