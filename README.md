@@ -30,7 +30,7 @@ The page works the column out each time it loads, so it follows the meta values 
 
 On the F1 25 sheet, the Segrob column starts from a setup the author raced at each track. The author's recorded races then set its differential, rear wing, rear anti-roll bar and brake changes. The values are fixed, so a data refresh doesn't change them. The three reverse layouts have no Segrob column. Most of these setups have not been driven yet exactly as shown.
 
-The F1 25 Friend column starts from the F1Laps Meta values, because the game hides the friend's setups. At Imola it uses the wings, differential and suspension the friend raced there. The friend's recorded races set the differential, brake bias and rear wing changes. It follows the same rules as the Segrob column otherwise.
+The F1 25 Friend column starts from the F1Laps Meta values, because the game hides the friend's setups. At Imola it uses the wings, differential and suspension the friend raced there. The friend's recorded races set the differential, brake bias and rear wing changes. It follows the same rules as the Segrob column otherwise. The friend tested the Japan setup on 6 December 2026, and the same rule now sets the off-throttle differential, front tyre pressures and rear wing at every other track in both games.
 
 On the F1 26 sheet, the Segrob column starts from the author's last setup at the 11 tracks driven in the 2026 cars. At the other 14 it starts from the F1Laps Meta values. The Friend column starts from the F1Laps Meta values at every track. Where there are no laps in the 2026 cars, races in the 2025 cars set the changes.
 

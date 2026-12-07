@@ -161,7 +161,9 @@ def columns(game, sheet=False):
             "The Friend column is for the friend who races with the author in career mode. The "
             "friend has no recorded laps in the 2026 cars. Each setup starts from the F1Laps Meta "
             "values, and the friend's races in the 2025 cars set the differential, brake bias and "
-            "rear wing changes. Nobody has driven these setups yet.",
+            "rear wing changes. The off-throttle differential, front tyre pressures and rear "
+            "wing follow the rule the friend confirmed at Japan in the 2025 cars, which the F1 25 "
+            "sheet explains. Nobody has driven these setups yet.",
         ]
     elif sheet and GAMES[game]["stable"]:
         out += [
@@ -201,9 +203,16 @@ def columns(game, sheet=False):
             "October 2026. The friend's recorded races set the differential, brake bias and rear "
             "wing changes.",
             "Its on-throttle differential is lower where the friend slides or spins the rear "
-            "wheels more. Its off-throttle differential is at least 35%. Where the friend's rear "
-            "wheels lock under braking, the brake bias is further forward. Nobody has driven "
-            "these setups yet exactly as shown.",
+            "wheels more. Where the friend's rear wheels lock under braking, the brake bias is "
+            "further forward.",
+            "At Japan the car pushed in slow corners, where the friend coasts through the apex "
+            "off the throttle. On 6 December 2026 the friend drove Japan on a 30% off-throttle "
+            "differential, 26.5 psi front tyres and 3 more clicks of rear wing, and called it "
+            "perfect. Every other track follows the same rule. The off-throttle differential is "
+            "30% or the meta value, whichever is higher. The front tyres run at 26.5 psi at most. "
+            "The rear wing gains one click for each psi taken off the front tyres, and one more "
+            "when the off-throttle differential drops by 10% or more, up to 3 clicks. Imola keeps "
+            "the friend's own values. Only Japan has been driven exactly as shown.",
         ]
     return out
 
