@@ -191,8 +191,8 @@ def columns(game, sheet=False):
             "the track. The author drives without traction control or ABS. It is the same in the "
             "Race and Time Trial views, and the three reverse layouts have none.",
             "Its on-throttle differential is 90% or 100% at most tracks. It is lower where the "
-            "author's rear wheels spin up or the car slides most, down to 50% at Monaco. Its "
-            "off-throttle differential is below 50% at most tracks, because the author rarely "
+            "author's rear wheels spin up or the car slides most, down to 75% at Monaco and Baku. "
+            "Its off-throttle differential is below 50% at most tracks, because the author rarely "
             "slides under braking. Its rear anti-roll bar is stiffer than the one last raced at "
             "13 tracks, because a softer bar did not cut the author's slides. Its rear wing is "
             "lower where the author slides least. Most setups in the column have not been "
